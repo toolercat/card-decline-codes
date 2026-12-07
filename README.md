@@ -54,6 +54,18 @@ codes = {c["code"]: c for c in json.load(open("decline-codes.json"))}
 print(codes["51"]["type"])  # soft
 ```
 
+## Prefer an API?
+
+The same codes are available as a free JSON API — no key, CORS enabled:
+
+```bash
+curl https://toolercat.com/api/v1/decline-codes/51             # one code
+curl https://toolercat.com/api/v1/decline-codes/do_not_honor   # Stripe names work too
+curl "https://toolercat.com/api/v1/decline-codes?type=hard"    # never retry these
+```
+
+Docs and live console: [card decline codes API](https://toolercat.com/api/decline-codes-api/?utm_source=github&utm_medium=readme&utm_campaign=card-decline-codes) · all endpoints: [toolercat/toolercat-api](https://github.com/toolercat/toolercat-api)
+
 ## Notes
 
 - Issuers do not always use codes consistently. Treat the advice as a sensible default, not a guarantee.
