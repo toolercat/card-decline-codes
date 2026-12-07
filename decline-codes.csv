@@ -1,0 +1,49 @@
+code,scheme,title,type,retry,customer_message,merchant_action
+00,ISO 8583,Approved,ok,—,Payment successful.,Nothing to do.
+01,ISO 8583,Refer to card issuer,soft,No (ask customer to call bank),Your bank needs you to contact them to approve this payment.,Do not retry automatically. Ask the customer to contact the issuer or use another card.
+03,ISO 8583,Invalid merchant,hard,No,Payment could not be processed. Please try another method.,Configuration problem on the acquirer side (MID/MCC/terminal). Contact your acquirer / PSP.
+04,ISO 8583,Pick up card (no fraud),hard,Never,Your card cannot be used. Please use another card.,"Hard decline. Do not retry — Visa treats this as ""issuer will never approve""."
+05,ISO 8583,Do not honor,soft,"Maybe, later (max a few times)",Your bank declined the payment. Please contact your bank or use another card.,"Generic issuer decline (often risk/limits). Try 3DS/SCA, or let the customer retry. Avoid aggressive automatic retries."
+06,ISO 8583,Error,soft,"Yes, once","Something went wrong, please try again.",Issuer-side error. Single retry is reasonable.
+07,ISO 8583,"Pick up card, special condition (fraud)",hard,Never,Your card cannot be used. Please use another card.,Suspected fraud. Do not retry. Consider blocking the card fingerprint.
+12,ISO 8583,Invalid transaction,hard,No,This card does not support this type of payment.,"The transaction type is not allowed for this card (e.g. MOTO, recurring, cross-border). Check request fields."
+13,ISO 8583,Invalid amount,hard,No (fix amount),The amount is not valid.,"Check amount format, currency exponent (e.g. JPY has 0 decimals), zero/negative amounts."
+14,ISO 8583,Invalid card number,hard,No,The card number is incorrect.,Ask the customer to re-enter the card. Validate with Luhn on the frontend.
+15,ISO 8583,No such issuer,hard,No,The card number is incorrect.,BIN not recognised. Typo in the number or unsupported card.
+19,ISO 8583,Re-enter transaction,soft,Yes,Please try again.,Temporary — retry once.
+30,ISO 8583,Format error,hard,No (fix request),Payment could not be processed.,Malformed message. Usually an integration bug — check the request to the acquirer.
+41,ISO 8583,Lost card,hard,Never,Your card cannot be used. Please use another card.,"Card reported lost. Do not retry, do not reveal the reason to the customer."
+43,ISO 8583,Stolen card,hard,Never,Your card cannot be used. Please use another card.,Card reported stolen. Do not retry; review the order for fraud.
+46,Visa,Closed account,hard,Never,Your card cannot be used. Please use another card.,Account is closed. For subscriptions: ask for a new card (or use network token / account updater).
+51,ISO 8583,Insufficient funds,soft,"Yes, later (e.g. after payday)",Insufficient funds. Please use another card or try later.,"Soft decline. For subscriptions schedule smart retries (e.g. +1, +3, +7 days)."
+54,ISO 8583,Expired card,hard,No (new expiry needed),Your card has expired.,Ask for updated card details. Check the expiry you send (MMYY vs YYMM is a common bug).
+55,ISO 8583,Incorrect PIN,soft,"Yes, with correct PIN",Incorrect PIN.,Card-present only.
+57,ISO 8583,Transaction not permitted to cardholder,hard,No,Your card does not allow this payment. Contact your bank.,"Card blocked for this type (e.g. online, gambling MCC, cross-border)."
+58,ISO 8583,Transaction not permitted to terminal,hard,No,Payment could not be processed.,Your MID/terminal is not set up for this transaction type. Contact acquirer.
+59,ISO 8583,Suspected fraud,soft,Only with 3DS,Your bank declined the payment. Please contact your bank.,Retry with 3DS authentication or ask the customer to confirm with the bank.
+61,ISO 8583,Exceeds withdrawal amount limit,soft,Later / lower amount,This exceeds your card limit.,Customer limit reached. Retry later or ask to raise the limit.
+62,ISO 8583,Restricted card,hard,No,Your card cannot be used for this payment.,Often country/region restriction on the card.
+63,ISO 8583,Security violation,hard,No,Payment could not be processed.,Security check failed (e.g. security code/MAC). Check data sent.
+65,Mastercard,Exceeds frequency limit / SCA required,soft,"Yes, with 3DS",Please authenticate this payment with your bank.,"In the EEA Mastercard uses 65 as the ""soft decline"" for missing SCA. Retry the payment with 3DS."
+1A,Visa,Additional customer authentication required (SCA),soft,"Yes, with 3DS",Please authenticate this payment with your bank.,PSD2/SCA soft decline. Re-submit with 3DS authentication.
+70,Visa,PIN data required,soft,"Yes, with PIN",Please enter your PIN.,Card-present.
+75,ISO 8583,Allowable PIN tries exceeded,hard,No,Too many PIN attempts.,Card-present.
+78,Visa,"Blocked, first used / no account",hard,No,Your card is not activated yet.,Customer must activate the card.
+82,Visa,Negative card security code results,hard,No,Card details are incorrect.,Security code mismatch at issuer.
+85,Visa,No reason to decline,ok,—,—,Successful account verification (zero-amount auth).
+91,ISO 8583,Issuer or switch inoperative,soft,Yes,Your bank is not available right now. Please try again.,Issuer timeout. Retry after a short delay.
+93,Visa,Transaction cannot be completed — violation of law,hard,No,Payment could not be processed.,Compliance block. Do not retry.
+94,ISO 8583,Duplicate transmission,hard,No,—,Same transaction sent twice. Check idempotency / STAN / RRN.
+96,ISO 8583,System malfunction,soft,Yes,"Something went wrong, please try again.",Network/issuer error. Retry with backoff.
+N7,Visa,Decline for card security code failure,hard,With the correct security code,The security code is incorrect.,Ask customer to re-enter the security code.
+R0,Visa,Stop payment order,hard,Never,The cardholder stopped this recurring payment.,Cancel the subscription for this card.
+R1,Visa,Revocation of authorization order,hard,Never,The cardholder revoked this recurring payment.,Stop billing this card.
+R3,Visa,Revocation of all authorizations,hard,Never,The cardholder revoked all recurring payments to this merchant.,Stop all recurring billing on this card.
+generic_decline,Stripe,Generic decline,soft,Maybe,Your card was declined.,Issuer gave no reason. Equivalent to 05. Suggest another card or 3DS.
+insufficient_funds,Stripe,Insufficient funds,soft,Later,Insufficient funds.,Equivalent to 51.
+do_not_honor,Stripe,Do not honor,soft,Maybe,Your card was declined.,Equivalent to 05.
+authentication_required,Stripe,Authentication required,soft,"Yes, with 3DS",Please authenticate the payment.,Bring the customer on-session and confirm with 3DS.
+card_velocity_exceeded,Stripe,Velocity limit exceeded,soft,Later,You exceeded the limit on your card.,Too many attempts / amount over limit.
+transaction_not_allowed,Stripe,Transaction not allowed,hard,No,Your card does not support this payment.,Equivalent to 57.
+pickup_card,Stripe,Pick up card,hard,Never,Your card cannot be used.,Equivalent to 04/07.
+fraudulent,Stripe,Suspected fraud,hard,Never,Your card was declined.,Do not reveal the reason to the customer.

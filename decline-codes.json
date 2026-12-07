@@ -1,0 +1,434 @@
+[
+  {
+    "code": "00",
+    "scheme": "ISO 8583",
+    "title": "Approved",
+    "type": "ok",
+    "retry": "—",
+    "customer_message": "Payment successful.",
+    "merchant_action": "Nothing to do."
+  },
+  {
+    "code": "01",
+    "scheme": "ISO 8583",
+    "title": "Refer to card issuer",
+    "type": "soft",
+    "retry": "No (ask customer to call bank)",
+    "customer_message": "Your bank needs you to contact them to approve this payment.",
+    "merchant_action": "Do not retry automatically. Ask the customer to contact the issuer or use another card."
+  },
+  {
+    "code": "03",
+    "scheme": "ISO 8583",
+    "title": "Invalid merchant",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Payment could not be processed. Please try another method.",
+    "merchant_action": "Configuration problem on the acquirer side (MID/MCC/terminal). Contact your acquirer / PSP."
+  },
+  {
+    "code": "04",
+    "scheme": "ISO 8583",
+    "title": "Pick up card (no fraud)",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card cannot be used. Please use another card.",
+    "merchant_action": "Hard decline. Do not retry — Visa treats this as \"issuer will never approve\"."
+  },
+  {
+    "code": "05",
+    "scheme": "ISO 8583",
+    "title": "Do not honor",
+    "type": "soft",
+    "retry": "Maybe, later (max a few times)",
+    "customer_message": "Your bank declined the payment. Please contact your bank or use another card.",
+    "merchant_action": "Generic issuer decline (often risk/limits). Try 3DS/SCA, or let the customer retry. Avoid aggressive automatic retries."
+  },
+  {
+    "code": "06",
+    "scheme": "ISO 8583",
+    "title": "Error",
+    "type": "soft",
+    "retry": "Yes, once",
+    "customer_message": "Something went wrong, please try again.",
+    "merchant_action": "Issuer-side error. Single retry is reasonable."
+  },
+  {
+    "code": "07",
+    "scheme": "ISO 8583",
+    "title": "Pick up card, special condition (fraud)",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card cannot be used. Please use another card.",
+    "merchant_action": "Suspected fraud. Do not retry. Consider blocking the card fingerprint."
+  },
+  {
+    "code": "12",
+    "scheme": "ISO 8583",
+    "title": "Invalid transaction",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "This card does not support this type of payment.",
+    "merchant_action": "The transaction type is not allowed for this card (e.g. MOTO, recurring, cross-border). Check request fields."
+  },
+  {
+    "code": "13",
+    "scheme": "ISO 8583",
+    "title": "Invalid amount",
+    "type": "hard",
+    "retry": "No (fix amount)",
+    "customer_message": "The amount is not valid.",
+    "merchant_action": "Check amount format, currency exponent (e.g. JPY has 0 decimals), zero/negative amounts."
+  },
+  {
+    "code": "14",
+    "scheme": "ISO 8583",
+    "title": "Invalid card number",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "The card number is incorrect.",
+    "merchant_action": "Ask the customer to re-enter the card. Validate with Luhn on the frontend."
+  },
+  {
+    "code": "15",
+    "scheme": "ISO 8583",
+    "title": "No such issuer",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "The card number is incorrect.",
+    "merchant_action": "BIN not recognised. Typo in the number or unsupported card."
+  },
+  {
+    "code": "19",
+    "scheme": "ISO 8583",
+    "title": "Re-enter transaction",
+    "type": "soft",
+    "retry": "Yes",
+    "customer_message": "Please try again.",
+    "merchant_action": "Temporary — retry once."
+  },
+  {
+    "code": "30",
+    "scheme": "ISO 8583",
+    "title": "Format error",
+    "type": "hard",
+    "retry": "No (fix request)",
+    "customer_message": "Payment could not be processed.",
+    "merchant_action": "Malformed message. Usually an integration bug — check the request to the acquirer."
+  },
+  {
+    "code": "41",
+    "scheme": "ISO 8583",
+    "title": "Lost card",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card cannot be used. Please use another card.",
+    "merchant_action": "Card reported lost. Do not retry, do not reveal the reason to the customer."
+  },
+  {
+    "code": "43",
+    "scheme": "ISO 8583",
+    "title": "Stolen card",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card cannot be used. Please use another card.",
+    "merchant_action": "Card reported stolen. Do not retry; review the order for fraud."
+  },
+  {
+    "code": "46",
+    "scheme": "Visa",
+    "title": "Closed account",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card cannot be used. Please use another card.",
+    "merchant_action": "Account is closed. For subscriptions: ask for a new card (or use network token / account updater)."
+  },
+  {
+    "code": "51",
+    "scheme": "ISO 8583",
+    "title": "Insufficient funds",
+    "type": "soft",
+    "retry": "Yes, later (e.g. after payday)",
+    "customer_message": "Insufficient funds. Please use another card or try later.",
+    "merchant_action": "Soft decline. For subscriptions schedule smart retries (e.g. +1, +3, +7 days)."
+  },
+  {
+    "code": "54",
+    "scheme": "ISO 8583",
+    "title": "Expired card",
+    "type": "hard",
+    "retry": "No (new expiry needed)",
+    "customer_message": "Your card has expired.",
+    "merchant_action": "Ask for updated card details. Check the expiry you send (MMYY vs YYMM is a common bug)."
+  },
+  {
+    "code": "55",
+    "scheme": "ISO 8583",
+    "title": "Incorrect PIN",
+    "type": "soft",
+    "retry": "Yes, with correct PIN",
+    "customer_message": "Incorrect PIN.",
+    "merchant_action": "Card-present only."
+  },
+  {
+    "code": "57",
+    "scheme": "ISO 8583",
+    "title": "Transaction not permitted to cardholder",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Your card does not allow this payment. Contact your bank.",
+    "merchant_action": "Card blocked for this type (e.g. online, gambling MCC, cross-border)."
+  },
+  {
+    "code": "58",
+    "scheme": "ISO 8583",
+    "title": "Transaction not permitted to terminal",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Payment could not be processed.",
+    "merchant_action": "Your MID/terminal is not set up for this transaction type. Contact acquirer."
+  },
+  {
+    "code": "59",
+    "scheme": "ISO 8583",
+    "title": "Suspected fraud",
+    "type": "soft",
+    "retry": "Only with 3DS",
+    "customer_message": "Your bank declined the payment. Please contact your bank.",
+    "merchant_action": "Retry with 3DS authentication or ask the customer to confirm with the bank."
+  },
+  {
+    "code": "61",
+    "scheme": "ISO 8583",
+    "title": "Exceeds withdrawal amount limit",
+    "type": "soft",
+    "retry": "Later / lower amount",
+    "customer_message": "This exceeds your card limit.",
+    "merchant_action": "Customer limit reached. Retry later or ask to raise the limit."
+  },
+  {
+    "code": "62",
+    "scheme": "ISO 8583",
+    "title": "Restricted card",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Your card cannot be used for this payment.",
+    "merchant_action": "Often country/region restriction on the card."
+  },
+  {
+    "code": "63",
+    "scheme": "ISO 8583",
+    "title": "Security violation",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Payment could not be processed.",
+    "merchant_action": "Security check failed (e.g. security code/MAC). Check data sent."
+  },
+  {
+    "code": "65",
+    "scheme": "Mastercard",
+    "title": "Exceeds frequency limit / SCA required",
+    "type": "soft",
+    "retry": "Yes, with 3DS",
+    "customer_message": "Please authenticate this payment with your bank.",
+    "merchant_action": "In the EEA Mastercard uses 65 as the \"soft decline\" for missing SCA. Retry the payment with 3DS."
+  },
+  {
+    "code": "1A",
+    "scheme": "Visa",
+    "title": "Additional customer authentication required (SCA)",
+    "type": "soft",
+    "retry": "Yes, with 3DS",
+    "customer_message": "Please authenticate this payment with your bank.",
+    "merchant_action": "PSD2/SCA soft decline. Re-submit with 3DS authentication."
+  },
+  {
+    "code": "70",
+    "scheme": "Visa",
+    "title": "PIN data required",
+    "type": "soft",
+    "retry": "Yes, with PIN",
+    "customer_message": "Please enter your PIN.",
+    "merchant_action": "Card-present."
+  },
+  {
+    "code": "75",
+    "scheme": "ISO 8583",
+    "title": "Allowable PIN tries exceeded",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Too many PIN attempts.",
+    "merchant_action": "Card-present."
+  },
+  {
+    "code": "78",
+    "scheme": "Visa",
+    "title": "Blocked, first used / no account",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Your card is not activated yet.",
+    "merchant_action": "Customer must activate the card."
+  },
+  {
+    "code": "82",
+    "scheme": "Visa",
+    "title": "Negative card security code results",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Card details are incorrect.",
+    "merchant_action": "Security code mismatch at issuer."
+  },
+  {
+    "code": "85",
+    "scheme": "Visa",
+    "title": "No reason to decline",
+    "type": "ok",
+    "retry": "—",
+    "customer_message": "—",
+    "merchant_action": "Successful account verification (zero-amount auth)."
+  },
+  {
+    "code": "91",
+    "scheme": "ISO 8583",
+    "title": "Issuer or switch inoperative",
+    "type": "soft",
+    "retry": "Yes",
+    "customer_message": "Your bank is not available right now. Please try again.",
+    "merchant_action": "Issuer timeout. Retry after a short delay."
+  },
+  {
+    "code": "93",
+    "scheme": "Visa",
+    "title": "Transaction cannot be completed — violation of law",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Payment could not be processed.",
+    "merchant_action": "Compliance block. Do not retry."
+  },
+  {
+    "code": "94",
+    "scheme": "ISO 8583",
+    "title": "Duplicate transmission",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "—",
+    "merchant_action": "Same transaction sent twice. Check idempotency / STAN / RRN."
+  },
+  {
+    "code": "96",
+    "scheme": "ISO 8583",
+    "title": "System malfunction",
+    "type": "soft",
+    "retry": "Yes",
+    "customer_message": "Something went wrong, please try again.",
+    "merchant_action": "Network/issuer error. Retry with backoff."
+  },
+  {
+    "code": "N7",
+    "scheme": "Visa",
+    "title": "Decline for card security code failure",
+    "type": "hard",
+    "retry": "With the correct security code",
+    "customer_message": "The security code is incorrect.",
+    "merchant_action": "Ask customer to re-enter the security code."
+  },
+  {
+    "code": "R0",
+    "scheme": "Visa",
+    "title": "Stop payment order",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "The cardholder stopped this recurring payment.",
+    "merchant_action": "Cancel the subscription for this card."
+  },
+  {
+    "code": "R1",
+    "scheme": "Visa",
+    "title": "Revocation of authorization order",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "The cardholder revoked this recurring payment.",
+    "merchant_action": "Stop billing this card."
+  },
+  {
+    "code": "R3",
+    "scheme": "Visa",
+    "title": "Revocation of all authorizations",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "The cardholder revoked all recurring payments to this merchant.",
+    "merchant_action": "Stop all recurring billing on this card."
+  },
+  {
+    "code": "generic_decline",
+    "scheme": "Stripe",
+    "title": "Generic decline",
+    "type": "soft",
+    "retry": "Maybe",
+    "customer_message": "Your card was declined.",
+    "merchant_action": "Issuer gave no reason. Equivalent to 05. Suggest another card or 3DS."
+  },
+  {
+    "code": "insufficient_funds",
+    "scheme": "Stripe",
+    "title": "Insufficient funds",
+    "type": "soft",
+    "retry": "Later",
+    "customer_message": "Insufficient funds.",
+    "merchant_action": "Equivalent to 51."
+  },
+  {
+    "code": "do_not_honor",
+    "scheme": "Stripe",
+    "title": "Do not honor",
+    "type": "soft",
+    "retry": "Maybe",
+    "customer_message": "Your card was declined.",
+    "merchant_action": "Equivalent to 05."
+  },
+  {
+    "code": "authentication_required",
+    "scheme": "Stripe",
+    "title": "Authentication required",
+    "type": "soft",
+    "retry": "Yes, with 3DS",
+    "customer_message": "Please authenticate the payment.",
+    "merchant_action": "Bring the customer on-session and confirm with 3DS."
+  },
+  {
+    "code": "card_velocity_exceeded",
+    "scheme": "Stripe",
+    "title": "Velocity limit exceeded",
+    "type": "soft",
+    "retry": "Later",
+    "customer_message": "You exceeded the limit on your card.",
+    "merchant_action": "Too many attempts / amount over limit."
+  },
+  {
+    "code": "transaction_not_allowed",
+    "scheme": "Stripe",
+    "title": "Transaction not allowed",
+    "type": "hard",
+    "retry": "No",
+    "customer_message": "Your card does not support this payment.",
+    "merchant_action": "Equivalent to 57."
+  },
+  {
+    "code": "pickup_card",
+    "scheme": "Stripe",
+    "title": "Pick up card",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card cannot be used.",
+    "merchant_action": "Equivalent to 04/07."
+  },
+  {
+    "code": "fraudulent",
+    "scheme": "Stripe",
+    "title": "Suspected fraud",
+    "type": "hard",
+    "retry": "Never",
+    "customer_message": "Your card was declined.",
+    "merchant_action": "Do not reveal the reason to the customer."
+  }
+]
